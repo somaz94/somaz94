@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-225-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-89-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-225-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-90-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 165 | 87 | 252 |
+| [Standalone contributions](#standalone-contributions) | 165 | 88 | 253 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -224,6 +224,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | yannh/kubeconform | [#356](https://github.com/yannh/kubeconform/pull/356) | Avoid SIGSEGV panic on null-decoding schema | ✅ Merged |
 | meshery/meshery | [#19866](https://github.com/meshery/meshery/pull/19866) | Fix export flag validation + tests | ✅ Merged |
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
+| etcd-io/bbolt | [#1368](https://github.com/etcd-io/bbolt/pull/1368) | Make `CreateBucket` and `CreateBucketIfNotExists` return `ErrKeyTooLarge` for a bucket name longer than `MaxKeySize` (32 KiB), as their docs already promised and as `Put` does for keys, while `CreateBucketIfNotExists` still opens an over-long bucket written by an earlier version, fixing #1367 | 🔵 Review |
 | open-telemetry/opentelemetry-operator | [#6001](https://github.com/open-telemetry/opentelemetry-operator/pull/6001) | Make the TargetAllocator CR generated from an OpenTelemetryCollector with `spec.targetAllocator.enabled` build its annotations through `manifestutils.Annotations` like the other collector builders, so `--annotations-filter` applies and the default-filtered `kubectl.kubernetes.io/last-applied-configuration` no longer copies the collector's whole applied spec onto it, fixing #5996 | 🔵 Review |
 | grafana/alloy | [#7808](https://github.com/grafana/alloy/pull/7808) | Make the `remotecfg` service log a failed collector registration instead of returning it, and retry it on each poll, so Alloy starts from its cached remote configuration instead of exiting when the server is unreachable, a regression since v1.8.0, fixing #7792 | 🔵 Review |
 | cert-manager/cert-manager | [#9658](https://github.com/cert-manager/cert-manager/pull/9658) | Make the ACME HTTP-01 self check treat a NOERROR reply with an empty answer and neither AA nor RA set as a failed nameserver, so failover moves on to the next configured DNS server instead of stopping at a non-recursive, non-authoritative one, a follow-up to #9353 | 🔵 Review |
