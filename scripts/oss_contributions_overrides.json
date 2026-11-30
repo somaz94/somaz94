@@ -1092,5 +1092,8 @@
   },
   "etcd-io/bbolt#1368": {
     "summary": "Make `CreateBucket` and `CreateBucketIfNotExists` return `ErrKeyTooLarge` for a bucket name longer than `MaxKeySize` (32 KiB), as their docs already promised and as `Put` does for keys, while `CreateBucketIfNotExists` still opens an over-long bucket written by an earlier version, fixing #1367"
+  },
+  "rabbitmq/cluster-operator#2319": {
+    "summary": "Make `NoWarningsCondition` compare the memory request and limit of the container named `rabbitmq` instead of `Containers[0]`, and skip the check when none exists, so a sidecar placed first by `spec.override.statefulSet` no longer raises a false `MemoryRequestAndLimitDifferent` warning, fixing #2316"
   }
 }
