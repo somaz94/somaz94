@@ -103,10 +103,10 @@ Contributions to external open-source projects.
 | pulumi/pulumi | [#24995](https://github.com/pulumi/pulumi/pull/24995) | Redact secret values as `[secret]` in invalid input diagnostics unless `--show-secrets` is passed, so a provider Check failure, the `pulumi import` warning or a Construct or Call input error no longer prints them in plaintext |
 | prometheus-operator/prometheus-operator | [#8728](https://github.com/prometheus-operator/prometheus-operator/pull/8728) | Add spec.retentionPercentage to the Prometheus CRD for percentage-based TSDB retention (Prometheus >= v3.11.0) |
 | projectcalico/calico | [#13979](https://github.com/projectcalico/calico/pull/13979) | Accept the full 4-byte AS number range (RFC 4893) in the BGPConfiguration, BGPPeer and BGPFilter CRD schemas |
-| open-telemetry/opentelemetry-collector-contrib | [#49146](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/49146) | Add opt-in TLS support to the memcached receiver |
+| jaegertracing/jaeger | [#10210](https://github.com/jaegertracing/jaeger/pull/10210) | Cap SQL statements at 16 KiB before parsing the MCP find_spans / find_traces `sql` input, so a deeply nested `WHERE` no longer overflows the goroutine stack and kills the process |
 | nginx/nginx-gateway-fabric | [#5392](https://github.com/nginx/nginx-gateway-fabric/pull/5392) | Add GEP-713 Programmed status condition to custom policies |
 | getmoto/moto | [#10062](https://github.com/getmoto/moto/pull/10062) | Add EC2 snapshot tiering APIs (archive / describe-status / restore) |
-| anchore/grype | [#3519](https://github.com/anchore/grype/pull/3519) | Add vulnerable version ranges to the CycloneDX output format |
+| cert-manager/cert-manager | [#9353](https://github.com/cert-manager/cert-manager/pull/9353) | Fail over to the next configured DNS server when an ACME HTTP-01 self-check nameserver does not respond |
 | tektoncd/pipeline | [#10548](https://github.com/tektoncd/pipeline/pull/10548) | Filter ResolutionRequests by the resolver's own label selector on leader promotion, so one resolver no longer fails requests owned by another |
 | fluxcd/flux2 | [#5975](https://github.com/fluxcd/flux2/pull/5975) | Add an opt-in `version-file` input to the Flux CLI GitHub Action |
 | k3s-io/k3s | [#14904](https://github.com/k3s-io/k3s/pull/14904) | Close idle client connections on the supervisor: set `IdleTimeout` to 90 seconds, the value kube-apiserver uses, so a client that went away without a FIN no longer leaves its connection and goroutines on the server until restart |
