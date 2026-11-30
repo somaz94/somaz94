@@ -1086,5 +1086,8 @@
   },
   "grafana/alloy#7808": {
     "summary": "Make the `remotecfg` service log a failed collector registration instead of returning it, and retry it on each poll, so Alloy starts from its cached remote configuration instead of exiting when the server is unreachable, a regression since v1.8.0, fixing #7792"
+  },
+  "open-telemetry/opentelemetry-operator#6001": {
+    "summary": "Make the TargetAllocator CR generated from an OpenTelemetryCollector with `spec.targetAllocator.enabled` build its annotations through `manifestutils.Annotations` like the other collector builders, so `--annotations-filter` applies and the default-filtered `kubectl.kubernetes.io/last-applied-configuration` no longer copies the collector's whole applied spec onto it, fixing #5996"
   }
 }
