@@ -1089,5 +1089,8 @@
   },
   "open-telemetry/opentelemetry-operator#6001": {
     "summary": "Make the TargetAllocator CR generated from an OpenTelemetryCollector with `spec.targetAllocator.enabled` build its annotations through `manifestutils.Annotations` like the other collector builders, so `--annotations-filter` applies and the default-filtered `kubectl.kubernetes.io/last-applied-configuration` no longer copies the collector's whole applied spec onto it, fixing #5996"
+  },
+  "etcd-io/bbolt#1368": {
+    "summary": "Make `CreateBucket` and `CreateBucketIfNotExists` return `ErrKeyTooLarge` for a bucket name longer than `MaxKeySize` (32 KiB), as their docs already promised and as `Put` does for keys, while `CreateBucketIfNotExists` still opens an over-long bucket written by an earlier version, fixing #1367"
   }
 }
