@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-225-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-91-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-226-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-90-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 165 | 89 | 254 |
+| [Standalone contributions](#standalone-contributions) | 166 | 88 | 254 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -59,6 +59,7 @@ Pull requests opened against external open-source projects, merged and still in 
 
 | Project | PR | Contribution | Status |
 |---|---|---|---|
+| open-telemetry/opentelemetry-operator | [#6001](https://github.com/open-telemetry/opentelemetry-operator/pull/6001) | Make the TargetAllocator CR generated from an OpenTelemetryCollector with `spec.targetAllocator.enabled` build its annotations through `manifestutils.Annotations` like the other collector builders, so `--annotations-filter` applies and the default-filtered `kubectl.kubernetes.io/last-applied-configuration` no longer copies the collector's whole applied spec onto it, fixing #5996 | ✅ Merged |
 | anacrolix/torrent | [#1236](https://github.com/anacrolix/torrent/pull/1236) | Make `metainfo.parseEncodedV1Infohash` return an error for a 32-character base32 btih carrying `=` padding instead of decoding 16 to 19 bytes and hitting `panic(n)`, so a padded magnet link no longer crashes `ParseMagnetUri`, `ParseMagnetV2Uri` and `Client.AddMagnet`, fixing #1231 | ✅ Merged |
 | jaegertracing/jaeger | [#10210](https://github.com/jaegertracing/jaeger/pull/10210) | Make `internal/sqlquery.Compile` refuse statements longer than 16 KiB (the statement-length limit RFC 0019 §8 lists) with the package's positioned `*Error` before handing the `sql` input of the MCP `find_spans` / `find_traces` tools to the recursive ClickHouse SQL parser, so a deeply nested `WHERE` no longer overflows the goroutine stack and kills the process with a fatal error no `recover` can catch, fixing #10202 | ✅ Merged |
 | grafana/mcp-grafana | [#1627](https://github.com/grafana/mcp-grafana/pull/1627) | Make `alerting_manage_routing` `get_notification_policies` fetch the policy tree through the raw alerting client and parse each Alertmanager string matcher (`severity="critical"`) with Alertmanager's fallback parser into `models.Matcher`, so trees whose routes use `matchers` no longer fail with an unmarshal error against the generated client's `models.Route`, UTF-8 and dotted label names work, and the tool still returns `*models.Route`, fixing #1614 | ✅ Merged |
@@ -226,7 +227,6 @@ Pull requests opened against external open-source projects, merged and still in 
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
 | rabbitmq/cluster-operator | [#2319](https://github.com/rabbitmq/cluster-operator/pull/2319) | Make `NoWarningsCondition` compare the memory request and limit of the container named `rabbitmq` instead of `Containers[0]`, and skip the check when none exists, so a sidecar placed first by `spec.override.statefulSet` no longer raises a false `MemoryRequestAndLimitDifferent` warning, fixing #2316 | 🔵 Review |
 | etcd-io/bbolt | [#1368](https://github.com/etcd-io/bbolt/pull/1368) | Make `CreateBucket` and `CreateBucketIfNotExists` return `ErrKeyTooLarge` for a bucket name longer than `MaxKeySize` (32 KiB), as their docs already promised and as `Put` does for keys, while `CreateBucketIfNotExists` still opens an over-long bucket written by an earlier version, fixing #1367 | 🔵 Review |
-| open-telemetry/opentelemetry-operator | [#6001](https://github.com/open-telemetry/opentelemetry-operator/pull/6001) | Make the TargetAllocator CR generated from an OpenTelemetryCollector with `spec.targetAllocator.enabled` build its annotations through `manifestutils.Annotations` like the other collector builders, so `--annotations-filter` applies and the default-filtered `kubectl.kubernetes.io/last-applied-configuration` no longer copies the collector's whole applied spec onto it, fixing #5996 | 🔵 Review |
 | grafana/alloy | [#7808](https://github.com/grafana/alloy/pull/7808) | Make the `remotecfg` service log a failed collector registration instead of returning it, and retry it on each poll, so Alloy starts from its cached remote configuration instead of exiting when the server is unreachable, a regression since v1.8.0, fixing #7792 | 🔵 Review |
 | cert-manager/cert-manager | [#9658](https://github.com/cert-manager/cert-manager/pull/9658) | Make the ACME HTTP-01 self check treat a NOERROR reply with an empty answer and neither AA nor RA set as a failed nameserver, so failover moves on to the next configured DNS server instead of stopping at a non-recursive, non-authoritative one, a follow-up to #9353 | 🔵 Review |
 | grafana/alloy | [#7783](https://github.com/grafana/alloy/pull/7783) | Make `ComponentToPromRelabelConfigs` reuse the Prometheus default regex pointer for `keepequal` / `dropequal` rules, which Prometheus validates by pointer comparison, so a `rule` with either action in `prometheus.operator.*` no longer makes every ServiceMonitor and PodMonitor fail to reconcile, fixing #7781 | 🔵 Review |
