@@ -1101,5 +1101,8 @@
   },
   "loft-sh/vcluster#4302": {
     "summary": "Make the syncer's `updateObjectCache` also replace a cached object whose resourceVersion equals the live one, so the entry `cacheRebase` stamped after a sync that failed part way on a host pod 409 is replaced on the next clean sync instead of every reconcile writing the virtual pod's conditions over the host pod, which dropped the kubelet's `Ready` and `ContainersReady` and stalled Deployment rollouts, fixing #4301"
+  },
+  "kubernetes-sigs/cluster-autoscaler#327": {
+    "summary": "Remove `VolumeBinding` from the Reserve extension point of the scheduling simulation's framework profile, so a pod with DRA resource claims no longer has its unbound WaitForFirstConsumer PVCs assumed onto a simulated node in the shared informer cache and never released, which stopped such pods from triggering scale-up after the first loop, fixing kubernetes/autoscaler#10754"
   }
 }
