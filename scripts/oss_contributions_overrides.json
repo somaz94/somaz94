@@ -1095,5 +1095,8 @@
   },
   "rabbitmq/cluster-operator#2319": {
     "summary": "Make `NoWarningsCondition` compare the memory request and limit of the container named `rabbitmq` instead of `Containers[0]`, and skip the check when none exists, so a sidecar placed first by `spec.override.statefulSet` no longer raises a false `MemoryRequestAndLimitDifferent` warning, fixing #2316"
+  },
+  "terraform-linters/tflint#2718": {
+    "summary": "Make the language server compute diagnostic `Character` positions in UTF-16 code units from the issue's source bytes instead of HCL's grapheme-cluster `Column`, reading the file from the loader for module-call issues that carry no source, so an emoji or combining mark earlier on the line no longer shifts the LSP range, fixing #2716"
   }
 }
