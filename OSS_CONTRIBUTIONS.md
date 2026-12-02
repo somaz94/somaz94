@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-227-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-90-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-227-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-91-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 167 | 88 | 255 |
+| [Standalone contributions](#standalone-contributions) | 167 | 89 | 256 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -226,6 +226,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | yannh/kubeconform | [#356](https://github.com/yannh/kubeconform/pull/356) | Avoid SIGSEGV panic on null-decoding schema | ✅ Merged |
 | meshery/meshery | [#19866](https://github.com/meshery/meshery/pull/19866) | Fix export flag validation + tests | ✅ Merged |
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
+| loft-sh/vcluster | [#4302](https://github.com/loft-sh/vcluster/pull/4302) | Make the syncer's `updateObjectCache` also replace a cached object whose resourceVersion equals the live one, so the entry `cacheRebase` stamped after a sync that failed part way on a host pod 409 is replaced on the next clean sync instead of every reconcile writing the virtual pod's conditions over the host pod, which dropped the kubelet's `Ready` and `ContainersReady` and stalled Deployment rollouts, fixing #4301 | 🔵 Review |
 | terraform-linters/tflint | [#2718](https://github.com/terraform-linters/tflint/pull/2718) | Make the language server compute diagnostic `Character` positions in UTF-16 code units from the issue's source bytes instead of HCL's grapheme-cluster `Column`, reading the file from the loader for module-call issues that carry no source, so an emoji or combining mark earlier on the line no longer shifts the LSP range, fixing #2716 | 🔵 Review |
 | rabbitmq/cluster-operator | [#2319](https://github.com/rabbitmq/cluster-operator/pull/2319) | Make `NoWarningsCondition` compare the memory request and limit of the container named `rabbitmq` instead of `Containers[0]`, and skip the check when none exists, so a sidecar placed first by `spec.override.statefulSet` no longer raises a false `MemoryRequestAndLimitDifferent` warning, fixing #2316 | 🔵 Review |
 | etcd-io/bbolt | [#1368](https://github.com/etcd-io/bbolt/pull/1368) | Make `CreateBucket` and `CreateBucketIfNotExists` return `ErrKeyTooLarge` for a bucket name longer than `MaxKeySize` (32 KiB), as their docs already promised and as `Put` does for keys, while `CreateBucketIfNotExists` still opens an over-long bucket written by an earlier version, fixing #1367 | 🔵 Review |
