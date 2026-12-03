@@ -1107,5 +1107,8 @@
   },
   "actions/actions-runner-controller#4762": {
     "summary": "Stop the gha-runner-scale-set chart from rendering `vaultConfig.azureKeyVault.secretKey`, a field the AutoscalingRunnerSet CRD does not declare, and fail the render with a pointer to `githubConfigSecret` when it is set, matching the experimental chart, so server-side apply such as Argo CD's no longer rejects Azure Key Vault scale sets, fixing #4761"
+  },
+  "gardener/gardener#16489": {
+    "summary": "Stop a hibernation schedule whose cron never matches a real date, such as `35 15 30 2 *` (February 30th), from hanging gardener-controller-manager: robfig/cron returns the zero time for it, so `ParsedSchedule.Previous` no longer loops forever, and the shoot hibernation reconciler's `nextHibernationTimeDuration` and gardenlet care's `parseNextHibernationEvents` skip it instead of returning a negative RequeueAfter and misreporting the ETCD encryption key rotation constraint, the controller half of #16438"
   }
 }
