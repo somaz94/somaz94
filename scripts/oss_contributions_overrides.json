@@ -1110,5 +1110,8 @@
   },
   "gardener/gardener#16489": {
     "summary": "Stop a hibernation schedule whose cron never matches a real date, such as `35 15 30 2 *` (February 30th), from hanging gardener-controller-manager: robfig/cron returns the zero time for it, so `ParsedSchedule.Previous` no longer loops forever, and the shoot hibernation reconciler's `nextHibernationTimeDuration` and gardenlet care's `parseNextHibernationEvents` skip it instead of returning a negative RequeueAfter and misreporting the ETCD encryption key rotation constraint, the controller half of #16438"
+  },
+  "VictoriaMetrics/VictoriaMetrics#12103": {
+    "summary": "Stop vmselect's instant rollup optimization, used for queries such as `max_over_time(m[3h])`, from storing partial results in the rollup result cache while a vmstorage node is down, adding the partial-response check the range query path already had before `PutInstantValues`, so after the node returns the same query no longer serves incomplete series marked `isPartial: false` for up to 30 minutes, fixing #12094"
   }
 }
