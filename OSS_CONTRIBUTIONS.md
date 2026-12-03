@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-229-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-91-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-229-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-92-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 169 | 89 | 258 |
+| [Standalone contributions](#standalone-contributions) | 169 | 90 | 259 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -228,6 +228,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | yannh/kubeconform | [#356](https://github.com/yannh/kubeconform/pull/356) | Avoid SIGSEGV panic on null-decoding schema | ✅ Merged |
 | meshery/meshery | [#19866](https://github.com/meshery/meshery/pull/19866) | Fix export flag validation + tests | ✅ Merged |
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
+| gardener/gardener | [#16489](https://github.com/gardener/gardener/pull/16489) | Stop a hibernation schedule whose cron never matches a real date, such as `35 15 30 2 *` (February 30th), from hanging gardener-controller-manager: robfig/cron returns the zero time for it, so `ParsedSchedule.Previous` no longer loops forever, and the shoot hibernation reconciler's `nextHibernationTimeDuration` and gardenlet care's `parseNextHibernationEvents` skip it instead of returning a negative RequeueAfter and misreporting the ETCD encryption key rotation constraint, the controller half of #16438 | 🔵 Review |
 | actions/actions-runner-controller | [#4762](https://github.com/actions/actions-runner-controller/pull/4762) | Stop the gha-runner-scale-set chart from rendering `vaultConfig.azureKeyVault.secretKey`, a field the AutoscalingRunnerSet CRD does not declare, and fail the render with a pointer to `githubConfigSecret` when it is set, matching the experimental chart, so server-side apply such as Argo CD's no longer rejects Azure Key Vault scale sets, fixing #4761 | 🔵 Review |
 | kubernetes-sigs/cluster-autoscaler | [#327](https://github.com/kubernetes-sigs/cluster-autoscaler/pull/327) | Remove `VolumeBinding` from the Reserve extension point of the scheduling simulation's framework profile, so a pod with DRA resource claims no longer has its unbound WaitForFirstConsumer PVCs assumed onto a simulated node in the shared informer cache and never released, which stopped such pods from triggering scale-up after the first loop, fixing kubernetes/autoscaler#10754 | 🔵 Review |
 | loft-sh/vcluster | [#4302](https://github.com/loft-sh/vcluster/pull/4302) | Make the syncer's `updateObjectCache` also replace a cached object whose resourceVersion equals the live one, so the entry `cacheRebase` stamped after a sync that failed part way on a host pod 409 is replaced on the next clean sync instead of every reconcile writing the virtual pod's conditions over the host pod, which dropped the kubelet's `Ready` and `ContainersReady` and stalled Deployment rollouts, fixing #4301 | 🔵 Review |
