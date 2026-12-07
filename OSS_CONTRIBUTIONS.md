@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-233-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-89-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-233-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-90-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 173 | 87 | 260 |
+| [Standalone contributions](#standalone-contributions) | 173 | 88 | 261 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -232,6 +232,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | yannh/kubeconform | [#356](https://github.com/yannh/kubeconform/pull/356) | Avoid SIGSEGV panic on null-decoding schema | ✅ Merged |
 | meshery/meshery | [#19866](https://github.com/meshery/meshery/pull/19866) | Fix export flag validation + tests | ✅ Merged |
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
+| prometheus/node_exporter | [#3944](https://github.com/prometheus/node_exporter/pull/3944) | Stop the os collector from dropping every metric when `SUPPORT_END` in os-release is not a valid date, such as the `2027-06-31` NixOS 26.11 shipped: it now logs a warning and skips only `node_os_support_end_timestamp_seconds`, resetting the parsed value on each update, so `node_os_info` and `node_os_version` keep reporting and the collector no longer fails, with a fixture-based regression test, fixing #3943 | 🔵 Review |
 | VictoriaMetrics/VictoriaMetrics | [#12103](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/12103) | Stop vmselect's instant rollup optimization, used for queries such as `max_over_time(m[3h])`, from storing partial results in the rollup result cache while a vmstorage node is down, adding the partial-response check the range query path already had before `PutInstantValues`, so after the node returns the same query no longer serves incomplete series marked `isPartial: false` for up to 30 minutes, fixing #12094 | 🔵 Review |
 | gardener/gardener | [#16489](https://github.com/gardener/gardener/pull/16489) | Stop a hibernation schedule whose cron never matches a real date, such as `35 15 30 2 *` (February 30th), from hanging gardener-controller-manager: robfig/cron returns the zero time for it, so `ParsedSchedule.Previous` no longer loops forever, and the shoot hibernation reconciler's `nextHibernationTimeDuration` and gardenlet care's `parseNextHibernationEvents` skip it instead of returning a negative RequeueAfter and misreporting the ETCD encryption key rotation constraint, the controller half of #16438 | 🔵 Review |
 | actions/actions-runner-controller | [#4762](https://github.com/actions/actions-runner-controller/pull/4762) | Stop the gha-runner-scale-set chart from rendering `vaultConfig.azureKeyVault.secretKey`, a field the AutoscalingRunnerSet CRD does not declare, and fail the render with a pointer to `githubConfigSecret` when it is set, matching the experimental chart, so server-side apply such as Argo CD's no longer rejects Azure Key Vault scale sets, fixing #4761 | 🔵 Review |
