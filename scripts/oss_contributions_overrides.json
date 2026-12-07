@@ -1116,5 +1116,8 @@
   },
   "prometheus/node_exporter#3944": {
     "summary": "Stop the os collector from dropping every metric when `SUPPORT_END` in os-release is not a valid date, such as the `2027-06-31` NixOS 26.11 shipped: it now logs a warning and skips only `node_os_support_end_timestamp_seconds`, resetting the parsed value on each update, so `node_os_info` and `node_os_version` keep reporting and the collector no longer fails, with a fixture-based regression test, fixing #3943"
+  },
+  "prometheus-operator/prometheus-operator#9063": {
+    "summary": "Stop one ScrapeConfig whose `kubernetesSDConfigs` entry sets HTTP client settings without `apiServer` from making every Prometheus config reload fail, since Prometheus refuses such a `kubernetes_sd_config`: the operator now rejects it during validation, matching only the settings Prometheus treats as non-default so defaults such as `followRedirects: true` or `insecureSkipVerify: false` stay accepted, with rejection and accepted-default test cases, fixing #9058"
   }
 }
