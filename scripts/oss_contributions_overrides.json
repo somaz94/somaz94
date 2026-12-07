@@ -1113,5 +1113,8 @@
   },
   "VictoriaMetrics/VictoriaMetrics#12103": {
     "summary": "Stop vmselect's instant rollup optimization, used for queries such as `max_over_time(m[3h])`, from storing partial results in the rollup result cache while a vmstorage node is down, adding the partial-response check the range query path already had before `PutInstantValues`, so after the node returns the same query no longer serves incomplete series marked `isPartial: false` for up to 30 minutes, fixing #12094"
+  },
+  "prometheus/node_exporter#3944": {
+    "summary": "Stop the os collector from dropping every metric when `SUPPORT_END` in os-release is not a valid date, such as the `2027-06-31` NixOS 26.11 shipped: it now logs a warning and skips only `node_os_support_end_timestamp_seconds`, resetting the parsed value on each update, so `node_os_info` and `node_os_version` keep reporting and the collector no longer fails, with a fixture-based regression test, fixing #3943"
   }
 }
