@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-233-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-91-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-233-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-92-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 173 | 89 | 262 |
+| [Standalone contributions](#standalone-contributions) | 173 | 90 | 263 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -232,6 +232,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | yannh/kubeconform | [#356](https://github.com/yannh/kubeconform/pull/356) | Avoid SIGSEGV panic on null-decoding schema | ✅ Merged |
 | meshery/meshery | [#19866](https://github.com/meshery/meshery/pull/19866) | Fix export flag validation + tests | ✅ Merged |
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
+| argoproj/argo-workflows | [#17818](https://github.com/argoproj/argo-workflows/pull/17818) | Stop the S3 artifact `PutFile` from allocating about 2 GiB to upload a 17 MiB artifact and getting the `wait` container OOMKilled under a 1Gi limit: with `ConcurrentStreamParts` on and `PartSize` left at 0 unless `ARTIFACT_S3_UPLOAD_PART_SIZE_MIB` gave a valid value, minio-go sized parts for an unknown-size object at about 537 MiB and allocated all four buffers up front for any file over 16 MiB, so the part size now comes from `minio.OptimalPartInfo` for the file's size (16 MiB parts up to 156 GiB), cutting that upload's allocation from 2114 MiB to 66 MiB, fixing #17813 | 🔵 Review |
 | prometheus-operator/prometheus-operator | [#9063](https://github.com/prometheus-operator/prometheus-operator/pull/9063) | Stop one ScrapeConfig whose `kubernetesSDConfigs` entry sets HTTP client settings without `apiServer` from making every Prometheus config reload fail, since Prometheus refuses such a `kubernetes_sd_config`: the operator now rejects it during validation, matching only the settings Prometheus treats as non-default so defaults such as `followRedirects: true` or `insecureSkipVerify: false` stay accepted, with rejection and accepted-default test cases, fixing #9058 | 🔵 Review |
 | prometheus/node_exporter | [#3944](https://github.com/prometheus/node_exporter/pull/3944) | Stop the os collector from dropping every metric when `SUPPORT_END` in os-release is not a valid date, such as the `2027-06-31` NixOS 26.11 shipped: it now logs a warning and skips only `node_os_support_end_timestamp_seconds`, resetting the parsed value on each update, so `node_os_info` and `node_os_version` keep reporting and the collector no longer fails, with a fixture-based regression test, fixing #3943 | 🔵 Review |
 | VictoriaMetrics/VictoriaMetrics | [#12103](https://github.com/VictoriaMetrics/VictoriaMetrics/pull/12103) | Stop vmselect's instant rollup optimization, used for queries such as `max_over_time(m[3h])`, from storing partial results in the rollup result cache while a vmstorage node is down, adding the partial-response check the range query path already had before `PutInstantValues`, so after the node returns the same query no longer serves incomplete series marked `isPartial: false` for up to 30 minutes, fixing #12094 | 🔵 Review |
