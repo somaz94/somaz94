@@ -1122,5 +1122,8 @@
   },
   "argoproj/argo-workflows#17818": {
     "summary": "Stop the S3 artifact `PutFile` from allocating about 2 GiB to upload a 17 MiB artifact and getting the `wait` container OOMKilled under a 1Gi limit: with `ConcurrentStreamParts` on and `PartSize` left at 0 unless `ARTIFACT_S3_UPLOAD_PART_SIZE_MIB` gave a valid value, minio-go sized parts for an unknown-size object at about 537 MiB and allocated all four buffers up front for any file over 16 MiB, so the part size now comes from `minio.OptimalPartInfo` for the file's size (16 MiB parts up to 156 GiB), cutting that upload's allocation from 2114 MiB to 66 MiB, fixing #17813"
+  },
+  "coredns/coredns#8871": {
+    "summary": "Stop `coredns_reload_version_info` from reporting the hash of a Corefile whose reload failed while the previous config keeps serving: the reload plugin now updates the gauge only after a successful restart and clears the stale series with `Reset`, which also drops a leftover series after a SIGUSR1 reload, with a subprocess test covering a valid, failed, then valid reload sequence and a README wording fix, fixing #8870"
   }
 }
