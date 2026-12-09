@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-234-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-92-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-234-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-93-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 174 | 90 | 264 |
+| [Standalone contributions](#standalone-contributions) | 174 | 91 | 265 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -233,6 +233,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | yannh/kubeconform | [#356](https://github.com/yannh/kubeconform/pull/356) | Avoid SIGSEGV panic on null-decoding schema | ✅ Merged |
 | meshery/meshery | [#19866](https://github.com/meshery/meshery/pull/19866) | Fix export flag validation + tests | ✅ Merged |
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
+| gardener/gardener | [#16535](https://github.com/gardener/gardener/pull/16535) | Reject a hibernation schedule whose cron never matches a real date, such as `35 15 30 2 *` (February 30th), which parses but leaves robfig/cron's `Next` with no time to fire: Shoot and ManagedSeedSet validation now refuses it through a new `HibernationValidationOptions`, ratcheted so an existing object is only checked when its hibernation schedules change and stays updatable otherwise, and `GetWarnings` reports such a schedule on existing Shoots, the validation half of #16438 after the controller fix in #16489 | 🔵 Review |
 | coredns/coredns | [#8871](https://github.com/coredns/coredns/pull/8871) | Stop `coredns_reload_version_info` from reporting the hash of a Corefile whose reload failed while the previous config keeps serving: the reload plugin now updates the gauge only after a successful restart and clears the stale series with `Reset`, which also drops a leftover series after a SIGUSR1 reload, with a subprocess test covering a valid, failed, then valid reload sequence and a README wording fix, fixing #8870 | 🔵 Review |
 | argoproj/argo-workflows | [#17818](https://github.com/argoproj/argo-workflows/pull/17818) | Stop the S3 artifact `PutFile` from allocating about 2 GiB to upload a 17 MiB artifact and getting the `wait` container OOMKilled under a 1Gi limit: with `ConcurrentStreamParts` on and `PartSize` left at 0 unless `ARTIFACT_S3_UPLOAD_PART_SIZE_MIB` gave a valid value, minio-go sized parts for an unknown-size object at about 537 MiB and allocated all four buffers up front for any file over 16 MiB, so the part size now comes from `minio.OptimalPartInfo` for the file's size (16 MiB parts up to 156 GiB), cutting that upload's allocation from 2114 MiB to 66 MiB, fixing #17813 | 🔵 Review |
 | prometheus-operator/prometheus-operator | [#9063](https://github.com/prometheus-operator/prometheus-operator/pull/9063) | Stop one ScrapeConfig whose `kubernetesSDConfigs` entry sets HTTP client settings without `apiServer` from making every Prometheus config reload fail, since Prometheus refuses such a `kubernetes_sd_config`: the operator now rejects it during validation, matching only the settings Prometheus treats as non-default so defaults such as `followRedirects: true` or `insecureSkipVerify: false` stay accepted, with rejection and accepted-default test cases, fixing #9058 | 🔵 Review |
