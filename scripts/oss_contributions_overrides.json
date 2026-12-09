@@ -1128,5 +1128,8 @@
   },
   "gardener/gardener#16535": {
     "summary": "Reject a hibernation schedule whose cron never matches a real date, such as `35 15 30 2 *` (February 30th), which parses but leaves robfig/cron's `Next` with no time to fire: Shoot and ManagedSeedSet validation now refuses it through a new `HibernationValidationOptions`, ratcheted so an existing object is only checked when its hibernation schedules change and stays updatable otherwise, and `GetWarnings` reports such a schedule on existing Shoots, the validation half of #16438 after the controller fix in #16489"
+  },
+  "semaphoreui/semaphore#4499": {
+    "summary": "Stop the runner from ignoring `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY` when it talks to the Semaphore server: since 7c31f783, `newHTTPClient` had built its own `http.Transport` with no `Proxy` func, so it now sets `http.ProxyFromEnvironment` as the `pkg/apiclient` transport already does, and a runner whose only route to the server is an HTTP proxy can reach it again, with a unit test, fixing #4494"
   }
 }
