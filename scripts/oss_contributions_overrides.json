@@ -1131,5 +1131,8 @@
   },
   "semaphoreui/semaphore#4499": {
     "summary": "Stop the runner from ignoring `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY` when it talks to the Semaphore server: since 7c31f783, `newHTTPClient` had built its own `http.Transport` with no `Proxy` func, so it now sets `http.ProxyFromEnvironment` as the `pkg/apiclient` transport already does, and a runner whose only route to the server is an HTTP proxy can reach it again, with a unit test, fixing #4494"
+  },
+  "envoyproxy/ratelimit#1335": {
+    "summary": "Stop the Redis client from printing `REDIS_URL` credentials in clear text: the \"Creating single with urls\" and \"Creating cluster with urls\" warnings in `newClientImpl` logged a `redis://user:password@host:port` URL unmasked on every connection attempt while the other Redis log lines already showed `redis://*****@host:port`, so both now log the `maskedUrl` that `newClientImpl` already builds with `utils.MaskCredentialsInUrl`, the cluster line keeping its list form, with a test that connects to miniredis with a credentialed URL in single and cluster mode and asserts through a logrus hook that no log entry contains the password, fixing #1334"
   }
 }
