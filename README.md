@@ -122,8 +122,6 @@ Contributions to external open-source projects.
 
 <!-- OSS:END -->
 
-<!-- Official Layer5 Cloud badge embed goes here once granted: https://cloud.layer5.io/user/cc700bfe-a61d-4797-85a6-6acbd41e9e86?tab=badges -->
-
 <br/>
 
 ## Tech Stack
