@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-237-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-90-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-237-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-91-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 177 | 88 | 265 |
+| [Standalone contributions](#standalone-contributions) | 177 | 89 | 266 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -236,6 +236,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | yannh/kubeconform | [#356](https://github.com/yannh/kubeconform/pull/356) | Avoid SIGSEGV panic on null-decoding schema | ✅ Merged |
 | meshery/meshery | [#19866](https://github.com/meshery/meshery/pull/19866) | Fix export flag validation + tests | ✅ Merged |
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
+| thanos-io/objstore | [#311](https://github.com/thanos-io/objstore/pull/311) | Stop the Swift provider's `Iter` and `IterWithAttributes` from silently missing objects when the server returns fewer names per page than requested: `ObjectsWalk` in ncw/swift v1 treats any page shorter than 1000 names as the last one, so `Iter` now requests pages itself until it gets an empty one and also stops on a repeated page, with tests on the in-memory Swift server, for grafana/mimir#17792 where the compactor saw 894 of 2611 blocks | 🔵 Review |
 | envoyproxy/ratelimit | [#1335](https://github.com/envoyproxy/ratelimit/pull/1335) | Stop the Redis client from printing `REDIS_URL` credentials in clear text: the "Creating single with urls" and "Creating cluster with urls" warnings in `newClientImpl` logged a `redis://user:password@host:port` URL unmasked on every connection attempt while the other Redis log lines already showed `redis://*****@host:port`, so both now log the `maskedUrl` that `newClientImpl` already builds with `utils.MaskCredentialsInUrl`, the cluster line keeping its list form, with a test that connects to miniredis with a credentialed URL in single and cluster mode and asserts through a logrus hook that no log entry contains the password, fixing #1334 | 🔵 Review |
 | semaphoreui/semaphore | [#4499](https://github.com/semaphoreui/semaphore/pull/4499) | Stop the runner from ignoring `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY` when it talks to the Semaphore server: since 7c31f783, `newHTTPClient` had built its own `http.Transport` with no `Proxy` func, so it now sets `http.ProxyFromEnvironment` as the `pkg/apiclient` transport already does, and a runner whose only route to the server is an HTTP proxy can reach it again, with a unit test, fixing #4494 | 🔵 Review |
 | gardener/gardener | [#16535](https://github.com/gardener/gardener/pull/16535) | Reject a hibernation schedule whose cron never matches a real date, such as `35 15 30 2 *` (February 30th), which parses but leaves robfig/cron's `Next` with no time to fire: Shoot and ManagedSeedSet validation now refuses it through a new `HibernationValidationOptions`, ratcheted so an existing object is only checked when its hibernation schedules change and stays updatable otherwise, and `GetWarnings` reports such a schedule on existing Shoots, the validation half of #16438 after the controller fix in #16489 | 🔵 Review |
