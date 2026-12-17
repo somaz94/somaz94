@@ -1137,5 +1137,8 @@
   },
   "OT-CONTAINER-KIT/redis-operator#2037": {
     "summary": "Stop the RedisCluster controller from restarting a follower's full resync on every reconcile while the master defers its diskless BGSAVE: it re-issued `CLUSTER REPLICATE` whenever the replication link was down, and now skips it when the follower's `master_host` and `master_port` already match the master's address in its own `CLUSTER NODES`, so only followers pointed at a stale address are repaired, checked on two local Redis nodes where the follower syncs in about 10 seconds instead of never, fixing #2034"
+  },
+  "warpstreamlabs/bento#1233": {
+    "summary": "Make `--watcher` on Linux reload a config file promptly when it is replaced by a rename or a Kubernetes ConfigMap update: `ReadFileEnvSwap` never closed the file it read, so inotify held back the delete event until a garbage collection, and closing it took the reproduction from redpanda-data/connect#5407 from 3 of 4 runs missed to 10 of 10 reloaded, with the same leak as the likely cause of the flaky watcher test in #464"
   }
 }
