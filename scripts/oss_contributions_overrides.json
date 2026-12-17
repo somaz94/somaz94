@@ -1140,5 +1140,8 @@
   },
   "warpstreamlabs/bento#1233": {
     "summary": "Make `--watcher` on Linux reload a config file promptly when it is replaced by a rename or a Kubernetes ConfigMap update: `ReadFileEnvSwap` never closed the file it read, so inotify held back the delete event until a garbage collection, and closing it took the reproduction from redpanda-data/connect#5407 from 3 of 4 runs missed to 10 of 10 reloaded, with the same leak as the likely cause of the flaky watcher test in #464"
+  },
+  "crazy-max/diun#1969": {
+    "summary": "Make the file provider honor an explicit `max_tags: 0`, documented as all tags, when `defaults.maxTags` is set: `MaxTags` was a plain `int`, so `0` looked the same as a missing value and took the default, and it is now a pointer in both the image and defaults models like `assumeImmutableTags`, so the configuration from the issue analyzes all 11 matching tags instead of 1, fixing #1968"
   }
 }
