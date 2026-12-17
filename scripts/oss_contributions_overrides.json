@@ -1131,5 +1131,8 @@
   },
   "envoyproxy/ratelimit#1335": {
     "summary": "Stop the Redis client from printing `REDIS_URL` credentials in clear text: the \"Creating single with urls\" and \"Creating cluster with urls\" warnings in `newClientImpl` logged a `redis://user:password@host:port` URL unmasked on every connection attempt while the other Redis log lines already showed `redis://*****@host:port`, so both now log the `maskedUrl` that `newClientImpl` already builds with `utils.MaskCredentialsInUrl`, the cluster line keeping its list form, with a test that connects to miniredis with a credentialed URL in single and cluster mode and asserts through a logrus hook that no log entry contains the password, fixing #1334"
+  },
+  "thanos-io/objstore#311": {
+    "summary": "Stop the Swift provider's `Iter` and `IterWithAttributes` from silently missing objects when the server returns fewer names per page than requested: `ObjectsWalk` in ncw/swift v1 treats any page shorter than 1000 names as the last one, so `Iter` now requests pages itself until it gets an empty one and also stops on a repeated page, with tests on the in-memory Swift server, for grafana/mimir#17792 where the compactor saw 894 of 2611 blocks"
   }
 }
