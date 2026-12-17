@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-237-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-93-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-237-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-94-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 177 | 91 | 268 |
+| [Standalone contributions](#standalone-contributions) | 177 | 92 | 269 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -236,6 +236,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | yannh/kubeconform | [#356](https://github.com/yannh/kubeconform/pull/356) | Avoid SIGSEGV panic on null-decoding schema | ✅ Merged |
 | meshery/meshery | [#19866](https://github.com/meshery/meshery/pull/19866) | Fix export flag validation + tests | ✅ Merged |
 | meshery/meshery | [#19835](https://github.com/meshery/meshery/pull/19835) | Fix typos, function names & license header | ✅ Merged |
+| crazy-max/diun | [#1969](https://github.com/crazy-max/diun/pull/1969) | Make the file provider honor an explicit `max_tags: 0`, documented as all tags, when `defaults.maxTags` is set: `MaxTags` was a plain `int`, so `0` looked the same as a missing value and took the default, and it is now a pointer in both the image and defaults models like `assumeImmutableTags`, so the configuration from the issue analyzes all 11 matching tags instead of 1, fixing #1968 | 🔵 Review |
 | warpstreamlabs/bento | [#1233](https://github.com/warpstreamlabs/bento/pull/1233) | Make `--watcher` on Linux reload a config file promptly when it is replaced by a rename or a Kubernetes ConfigMap update: `ReadFileEnvSwap` never closed the file it read, so inotify held back the delete event until a garbage collection, and closing it took the reproduction from redpanda-data/connect#5407 from 3 of 4 runs missed to 10 of 10 reloaded, with the same leak as the likely cause of the flaky watcher test in #464 | 🔵 Review |
 | OT-CONTAINER-KIT/redis-operator | [#2037](https://github.com/OT-CONTAINER-KIT/redis-operator/pull/2037) | Stop the RedisCluster controller from restarting a follower's full resync on every reconcile while the master defers its diskless BGSAVE: it re-issued `CLUSTER REPLICATE` whenever the replication link was down, and now skips it when the follower's `master_host` and `master_port` already match the master's address in its own `CLUSTER NODES`, so only followers pointed at a stale address are repaired, checked on two local Redis nodes where the follower syncs in about 10 seconds instead of never, fixing #2034 | 🔵 Review |
 | thanos-io/objstore | [#311](https://github.com/thanos-io/objstore/pull/311) | Stop the Swift provider's `Iter` and `IterWithAttributes` from silently missing objects when the server returns fewer names per page than requested: `ObjectsWalk` in ncw/swift v1 treats any page shorter than 1000 names as the last one, so `Iter` now requests pages itself until it gets an empty one and also stops on a repeated page, with tests on the in-memory Swift server, for grafana/mimir#17792 where the compactor saw 894 of 2611 blocks | 🔵 Review |
