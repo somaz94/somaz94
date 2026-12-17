@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-237-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-91-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-237-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-90-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 177 | 89 | 266 |
+| [Standalone contributions](#standalone-contributions) | 177 | 88 | 265 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -249,7 +249,6 @@ Pull requests opened against external open-source projects, merged and still in 
 | kubernetes-sigs/cluster-autoscaler | [#327](https://github.com/kubernetes-sigs/cluster-autoscaler/pull/327) | Remove `VolumeBinding` from the Reserve extension point of the scheduling simulation's framework profile, so a pod with DRA resource claims no longer has its unbound WaitForFirstConsumer PVCs assumed onto a simulated node in the shared informer cache and never released, which stopped such pods from triggering scale-up after the first loop, fixing kubernetes/autoscaler#10754 | 🔵 Review |
 | loft-sh/vcluster | [#4302](https://github.com/loft-sh/vcluster/pull/4302) | Make the syncer's `updateObjectCache` also replace a cached object whose resourceVersion equals the live one, so the entry `cacheRebase` stamped after a sync that failed part way on a host pod 409 is replaced on the next clean sync instead of every reconcile writing the virtual pod's conditions over the host pod, which dropped the kubelet's `Ready` and `ContainersReady` and stalled Deployment rollouts, fixing #4301 | 🔵 Review |
 | rabbitmq/cluster-operator | [#2319](https://github.com/rabbitmq/cluster-operator/pull/2319) | Make `NoWarningsCondition` compare the memory request and limit of the container named `rabbitmq` instead of `Containers[0]`, and skip the check when none exists, so a sidecar placed first by `spec.override.statefulSet` no longer raises a false `MemoryRequestAndLimitDifferent` warning, fixing #2316 | 🔵 Review |
-| etcd-io/bbolt | [#1368](https://github.com/etcd-io/bbolt/pull/1368) | Make `CreateBucket` and `CreateBucketIfNotExists` return `ErrKeyTooLarge` for a bucket name longer than `MaxKeySize` (32 KiB), as their docs already promised and as `Put` does for keys, while `CreateBucketIfNotExists` still opens an over-long bucket written by an earlier version, fixing #1367 | 🔵 Review |
 | cert-manager/cert-manager | [#9658](https://github.com/cert-manager/cert-manager/pull/9658) | Make the ACME HTTP-01 self check treat a NOERROR reply with an empty answer and neither AA nor RA set as a failed nameserver, so failover moves on to the next configured DNS server instead of stopping at a non-recursive, non-authoritative one, a follow-up to #9353 | 🔵 Review |
 | stacklok/toolhive | [#7296](https://github.com/stacklok/toolhive/pull/7296) | Make the streamable proxy replay its cached MCP `initialize` handshake to the new process, then send `notifications/initialized` and refresh the cache, when the stdio transport re-attaches after the backend pod is replaced, so strict Go-SDK MCP servers no longer reject every request after a backend restart, fixing mode 2 of #6974 | 🔵 Review |
 | prometheus-community/helm-charts | [#7630](https://github.com/prometheus-community/helm-charts/pull/7630) | Make the alertmanager-snmp-notifier liveness and readiness probes configurable, with defaults pointed at /health instead of the HTML index page | 🔵 Review |
