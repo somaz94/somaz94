@@ -1134,5 +1134,8 @@
   },
   "thanos-io/objstore#311": {
     "summary": "Stop the Swift provider's `Iter` and `IterWithAttributes` from silently missing objects when the server returns fewer names per page than requested: `ObjectsWalk` in ncw/swift v1 treats any page shorter than 1000 names as the last one, so `Iter` now requests pages itself until it gets an empty one and also stops on a repeated page, with tests on the in-memory Swift server, for grafana/mimir#17792 where the compactor saw 894 of 2611 blocks"
+  },
+  "OT-CONTAINER-KIT/redis-operator#2037": {
+    "summary": "Stop the RedisCluster controller from restarting a follower's full resync on every reconcile while the master defers its diskless BGSAVE: it re-issued `CLUSTER REPLICATE` whenever the replication link was down, and now skips it when the follower's `master_host` and `master_port` already match the master's address in its own `CLUSTER NODES`, so only followers pointed at a stale address are repaired, checked on two local Redis nodes where the follower syncs in about 10 seconds instead of never, fixing #2034"
   }
 }
