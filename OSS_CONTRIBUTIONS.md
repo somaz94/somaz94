@@ -4,12 +4,12 @@
 
 Pull requests opened against external open-source projects, merged and still in review. Closed-unmerged pull requests are not listed.
 
-![Merged](https://img.shields.io/badge/Merged-239-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-89-0969DA?style=for-the-badge)
+![Merged](https://img.shields.io/badge/Merged-240-2EA44F?style=for-the-badge) ![Review](https://img.shields.io/badge/Review-87-0969DA?style=for-the-badge)
 
 | Area | Merged | Review | Total |
 |---|---|---|---|
 | [Gateway API HTTPRoute support · Helm charts](#gateway-api-httproute-support--helm-charts) | 30 | 1 | 31 |
-| [Standalone contributions](#standalone-contributions) | 179 | 87 | 266 |
+| [Standalone contributions](#standalone-contributions) | 180 | 85 | 265 |
 | [GitHub Action `version-file` inputs](#github-action-version-file-inputs) | 9 | 1 | 10 |
 | [nginx-gateway-fabric cyclomatic-complexity refactors · #5253](#nginx-gateway-fabric-cyclomatic-complexity-refactors--5253) | 11 | 0 | 11 |
 | [helm-values-schema-json features](#helm-values-schema-json-features) | 6 | 0 | 6 |
@@ -228,6 +228,7 @@ Pull requests opened against external open-source projects, merged and still in 
 | open-policy-agent/conftest | [#1355](https://github.com/open-policy-agent/conftest/pull/1355) | Add `--github-hide-passed` flag to skip passing files in the GitHub outputter (closes #1315) | ✅ Merged |
 | dragonflydb/dragonfly-operator | [#550](https://github.com/dragonflydb/dragonfly-operator/pull/550) | Add optional PodDisruptionBudget to the operator Helm chart | ✅ Merged |
 | external-secrets/external-secrets | [#6481](https://github.com/external-secrets/external-secrets/pull/6481) | Scoped External Secrets Operator cert-controller ClusterRole to least-privilege (resourceNames-pinned write access) in the Helm chart | ✅ Merged |
+| dexidp/dex | [#4831](https://github.com/dexidp/dex/pull/4831) | Add EdDSA (Ed25519) signing algorithm support to the local token signer | ✅ Merged |
 | opentofu/setup-opentofu | [#121](https://github.com/opentofu/setup-opentofu/pull/121) | Verify the downloaded OpenTofu CLI against the release's published SHA256SUMS by default (closes #117) | ✅ Merged |
 | open-telemetry/opentelemetry-helm-charts | [#2258](https://github.com/open-telemetry/opentelemetry-helm-charts/pull/2258) | Honor schedulerName in daemonset and statefulset collector modes | ✅ Merged |
 | vectordotdev/vector | [#25607](https://github.com/vectordotdev/vector/pull/25607) | Add a host_metrics temperature collector via sysinfo Components | ✅ Merged |
@@ -266,7 +267,6 @@ Pull requests opened against external open-source projects, merged and still in 
 | k8snetworkplumbingwg/multus-cni | [#1573](https://github.com/k8snetworkplumbingwg/multus-cni/pull/1573) | Stop the thick-plugin daemon from leaking a log file descriptor per CNI request: `SetLogOptions` and `SetLogFile` in `pkg/logging/logging.go`, called by `LoadNetConf` on every request, each replaced the package-level lumberjack logger without closing the old one; both now go through `replaceLogger`, which keeps an unchanged logger and closes a replaced one, fixing #1568, with a regression spec that counts open descriptors | 🔵 Review |
 | trpc-group/trpc-agent-go | [#2689](https://github.com/trpc-group/trpc-agent-go/pull/2689) | Give a child agent forked with `HistoryScopeParentBranch` its parent's session summary in the default prefix branch filter mode: the summary lookup checked only the exact branch key and its descendants, so the child got the parent branch's full raw history without the summary; it now falls back to the nearest ancestor summary and its boundary, so the child sees the same history window as the parent, fixing #2685, and a regression test covers it | 🔵 Review |
 | openimsdk/open-im-server | [#3824](https://github.com/openimsdk/open-im-server/pull/3824) | Honor the `failedContinue` webhook option for before callbacks again: since the 3.7.0 refactor it was parsed but ignored, so an unreachable receiver or a non-JSON response failed the operation; such callbacks now continue when the option is set, while rejections returned by the receiver still propagate, fixing #3808 | 🔵 Review |
-| dapr/components-contrib | [#4679](https://github.com/dapr/components-contrib/pull/4679) | List the Consul name resolution configuration keys the component actually reads: `metadata.yaml` now uses the real nested paths (`client.*`, `queryOptions.*`) that `parseConfig` reads, drops the never-read `authenticationProfiles` block, and fixes the required flags and the `tags` example, closing #4678 | 🔵 Review |
 | dapr/docs | [#5407](https://github.com/dapr/docs/pull/5407) | Document the Consul name resolution options `selfDeregister` and `useCache` that the component already reads, correct the stale claim that Dapr never deregisters services, and distinguish the in-memory `useCache` from `queryOptions.useCache`, closing #4797 | 🔵 Review |
 | nginx/nginx-prometheus-exporter | [#1371](https://github.com/nginx/nginx-prometheus-exporter/pull/1371) | Stop one missing unix socket from marking every scrape target down: collectors shared a single `http.Transport` and `registerCollector` overwrote its `DialContext` for each unix socket target, so all collectors dialed the last socket and `nginx_up` went to 0 everywhere; each collector now gets its own cloned transport, fixing #1358, and a regression test covers it | 🔵 Review |
 | 99designs/gqlgen | [#4389](https://github.com/99designs/gqlgen/pull/4389) | Fix `CollectFields` returning a field twice when a query selects it through two interfaces the same object implements, as in `posts { awards { id name } ... on PostInterface2 { awards { __typename } } }`: the collector now merges same-key entries whose definitions are both interfaces the resolved object satisfies, so the response keeps every requested subfield instead of only the selection set written last | 🔵 Review |
@@ -323,7 +323,6 @@ Pull requests opened against external open-source projects, merged and still in 
 | kedacore/charts | [#882](https://github.com/kedacore/charts/pull/882) | Per-component Deployment labels/annotations for KEDA pods | 🔵 Review |
 | kuberay-project/kuberay | [#4934](https://github.com/kuberay-project/kuberay/pull/4934) | Add optional PodDisruptionBudget to the ray-cluster Helm chart | 🔵 Review |
 | vapor/vapor | [#3475](https://github.com/vapor/vapor/pull/3475) | Add a typed `HTTPHeaders.retryAfter` accessor, a `Sendable` `RetryAfter` struct built with `.seconds(_:)` or `.date(_:)` that parses delay-seconds and the three HTTP-date formats `Expires` accepts, so the `Retry-After` on a 429 or 503 response is read and written as a typed value instead of a raw string | 🔵 Review |
-| dexidp/dex | [#4831](https://github.com/dexidp/dex/pull/4831) | Add EdDSA (Ed25519) signing algorithm support to the local token signer | 🔵 Review |
 | aquasecurity/trivy | [#10770](https://github.com/aquasecurity/trivy/pull/10770) | Add `--color` flag for table output | 🔵 Review |
 
 <br/>
